@@ -1,8 +1,8 @@
-# PySpark on Apache Iceberg with Snowpark Connect for Spark
+# PySpark on Apache Iceberg with Snowpark Connect for Apache Spark™
 
-Companion code for the Quickstart [Run PySpark on Apache Iceberg Tables with Snowpark Connect for Spark](https://www.snowflake.com/en/developers/guides/pyspark-iceberg-churn-snowpark-connect/).
+Companion code for the Quickstart [Run PySpark on Apache Iceberg Tables with Snowpark Connect for Apache Spark™](https://www.snowflake.com/en/developers/guides/pyspark-iceberg-churn-snowpark-connect/).
 
-StreamCo, a fictional streaming company, runs its PySpark churn pipeline unchanged on Snowflake with Snowpark Connect for Spark. Every layer is a Snowflake-managed Apache Iceberg table.
+StreamCo, a fictional streaming company, runs its PySpark churn pipeline unchanged on Snowflake with Snowpark Connect for Apache Spark™. Spark reads the raw CSV and JSON files straight from S3. Every layer is a Snowflake-managed Apache Iceberg table.
 
 The notebook covers:
 
@@ -15,8 +15,9 @@ The notebook covers:
 
 ## Files
 
-- **setup.sql**: role, grants, warehouse, database, schemas and stage
+- **setup.sql**: role, grants, warehouse, database, schemas and an external stage on the public S3 sample bucket
 - **pyspark_iceberg_churn_snowpark_connect.ipynb**: the notebook
+- **generate_data.py**: regenerates the sample files (same seed, same output), for example to host them in your own bucket
 
 ## Run it
 
