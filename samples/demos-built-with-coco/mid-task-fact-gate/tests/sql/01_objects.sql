@@ -1,0 +1,4 @@
+-- Returns FAIL rows when objects are missing. Expect 0 rows.
+WITH need(n) AS (SELECT column1 FROM VALUES ('PURCHASE_TASKS'),('APPROVED_FACTS'),('CURRENT_FACTS'),('AGENT_PROPOSALS'),('EXECUTED_ACTIONS'),('GATE_SCOREBOARD'))
+SELECT 'FAIL missing ' || n AS result FROM need
+WHERE n NOT IN (SELECT table_name FROM COCO_DEMOS.INFORMATION_SCHEMA.TABLES WHERE table_schema = 'MID_TASK_FACT_GATE');

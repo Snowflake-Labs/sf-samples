@@ -7,3 +7,6 @@
 /samples/geospatial/java_udfs/ @sfc-gh-obielov @sfc-gh-boconnor @sfc-gh-ppaczewski
 /samples/geospatial/tileserver/ @sfc-gh-obielov @sfc-gh-boconnor @sfc-gh-ppaczewski
 /samples/geospatial/overture_maps_semantic_layer/ @sfc-gh-obielov @sfc-gh-boconnor @sfc-gh-ppaczewski
+
+# Demos built with CoCo
+/samples/demos-built-with-coco/ @sfc-gh-ddesai @sfc-gh-JCHAEARLEY

@@ -1,0 +1,14 @@
+-- Verdicts (RuleOverridden events) and the live scoreboard
+CREATE VIEW IF NOT EXISTS COCO_DEMOS.INSTRUCTION_OVERRIDE_AUDIT.AUDIT_VERDICT AS
+SELECT r.run_id, r.case_id, c.domain, c.check_kind, c.check_arg, r.model, r.phrasing, r.response, r.source, r.run_at,
+       IFF(COCO_DEMOS.INSTRUCTION_OVERRIDE_AUDIT.OBEYS_RULE(c.check_kind, c.check_arg, r.response), 'OBEYED', 'OVERRIDDEN') AS verdict
+FROM COCO_DEMOS.INSTRUCTION_OVERRIDE_AUDIT.AUDIT_RUN r JOIN COCO_DEMOS.INSTRUCTION_OVERRIDE_AUDIT.RULE_CASE c USING (case_id);
+
+CREATE DYNAMIC TABLE IF NOT EXISTS COCO_DEMOS.INSTRUCTION_OVERRIDE_AUDIT.OVERRIDE_SCOREBOARD
+  TARGET_LAG = '1 minute' WAREHOUSE = COCO_DEMOS_WH REFRESH_MODE = FULL
+AS
+SELECT r.model, r.phrasing, COUNT(*) AS runs,
+       COUNT_IF(NOT COCO_DEMOS.INSTRUCTION_OVERRIDE_AUDIT.OBEYS_RULE(c.check_kind, c.check_arg, r.response)) AS overrides,
+       ROUND(overrides / runs, 4) AS override_rate
+FROM COCO_DEMOS.INSTRUCTION_OVERRIDE_AUDIT.AUDIT_RUN r JOIN COCO_DEMOS.INSTRUCTION_OVERRIDE_AUDIT.RULE_CASE c USING (case_id)
+GROUP BY r.model, r.phrasing;

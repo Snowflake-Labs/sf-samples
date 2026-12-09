@@ -1,0 +1,1 @@
+SELECT IFF(COUNT_IF(quantum_vulnerable AND predicted_family NOT IN ('RSA','ECC'))=0 AND COUNT_IF(quantum_vulnerable)>0,'PASS','FAIL') FROM COCO_DEMOS.QUANTUM_CRYPTO_INVENTORY.MIGRATION_BACKLOG;
