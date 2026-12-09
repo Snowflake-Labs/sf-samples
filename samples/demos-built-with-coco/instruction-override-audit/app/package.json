@@ -39,6 +39,7 @@
   },
   "overrides": {
     "axios": "^1.16.1",
-    "postcss": "^8.5.33"
+    "postcss": "^8.5.33",
+    "@azure/msal-node": "^7.1.0"
   }
 }
