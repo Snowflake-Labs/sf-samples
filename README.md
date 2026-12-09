@@ -35,6 +35,7 @@ If it doesn't fit neatly into one of those — or crosses multiple areas — thi
 | [cortex_analyst_salesforce_salescloud_template](samples/cortex_analyst_salesforce_salescloud_template) | Semantic YAML templates for querying Salesforce Sales Cloud data |
 | [cortex_ai_agents_local_streamlit](samples/cortex_ai_agents_local_streamlit) | Cortex Agents demo analyzing sales conversations with Cortex Search and Analyst |
 | [cortex-nemoguardrails](samples/cortex-nemoguardrails) | NeMo Guardrails integration with Cortex LLMs on SPCS |
+| [demos-built-with-coco](samples/demos-built-with-coco) | Small end-to-end demos built with CoCo (Cortex Code): agent workflows, traces, evals, model routing, governance |
 | [snowfake-cortex](samples/snowfake-cortex) | Snippets and scripts for Snowflake Cortex functions |
 | [operation_cortex](samples/operation_cortex) | Spy Agency data scavenger hunt demo with Cortex Analyst and Streamlit |
 | [sow_llm](samples/sow_llm) | Open-source LLMs (FLAN-T5) on Snowpark Optimized Warehouses via UDFs |
