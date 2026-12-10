@@ -4,6 +4,7 @@ I take an idea from AI news or a new Snowflake release, build it in Snowflake wi
 
 | Demo | What it shows | Snowflake features |
 |------|---------------|--------------------|
+| [search-smuggling-audit](search-smuggling-audit) | Audit the search queries an agent writes: answer-first queries smuggle the guess and pull the outdated doc; a Cortex Search attribute filter fixes it | AI_COMPLETE with structured output, AI_FILTER, Cortex Search attribute filters, dynamic tables |
 | [midnight-pager](midnight-pager) | A Strands Harness agent triages a revenue incident from read-only Snowflake data and hands the fix to the data team | Strands Harness (open source), Cortex REST API, Python stored procedures, views |
 | [ledger-proposals](ledger-proposals) | The AI proposes a ledger account; only the owner's approval posts it | AI_CLASSIFY, stored procedures, dynamic tables |
 | [portable-agent-context](portable-agent-context) | Two agents read one governed context pack; one revoke removes an item for both | Row access policies, semantic views, AI_COMPLETE |
