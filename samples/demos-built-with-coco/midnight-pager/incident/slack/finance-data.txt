@@ -1,0 +1,5 @@
+[07:59] PagerDuty: :rotating_light: P1 INC-2291 revenue_dod -38.4% (exec_revenue dashboard)
+[08:03] maria.cfo-office: board pre-read goes out at 10:00. is yesterday's revenue real?? EMEA looks like it fell off a cliff
+[08:05] rpatel: tests all green last night fwiw
+[08:06] jlin: my PR #482 went out last night but it only drops null-currency rows, shouldn't change totals
+[08:09] dsingh: could it be the Black Friday hangover? cyber monday was huge
