@@ -40,6 +40,15 @@ def test_agent_toolset():
     assert "edit" not in pager.BUILTIN_TOOLS and "web_fetch" not in pager.BUILTIN_TOOLS
 
 
+def test_built_agent_has_exactly_the_documented_tools(monkeypatch):
+    """The README lists these; the harness adds manage_background_task and retrieve_context by default."""
+    monkeypatch.setenv("SNOWFLAKE_PAT", "test")
+    monkeypatch.setattr(pager.sf, "cortex_base_url", lambda: "https://example.invalid/api/v2/cortex/v1")
+    assert sorted(pager.make_agent().tool_names) == sorted([
+        "query_snowflake", "post_status_update", "open_data_team_handoff",
+        "shell", "read", "write", "subagent", "manage_background_task", "retrieve_context"])
+
+
 def test_instructions_keep_the_responder_in_scope():
     assert "Do not write code patches" in pager.INSTRUCTIONS
     assert "CoCo" in pager.INSTRUCTIONS and "CFO summary" in pager.INSTRUCTIONS

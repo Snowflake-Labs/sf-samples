@@ -22,6 +22,8 @@ describe('story views render', () => {
   it('shows agent file paths relative to the demo folder', () => {
     expect(shortPath('/home/me/sf-samples/samples/demos-built-with-coco/midnight-pager/incident/RUNBOOK.md')).toBe('incident/RUNBOOK.md');
     expect(shortPath('/x/midnight-pager/out/POSTMORTEM.md')).toBe('out/POSTMORTEM.md');
-    expect(shortPath('ls -R /x/midnight-pager/incident')).toBe('ls -R /x/midnight-pager/incident');
+    expect(shortPath("ls -la /home/me/midnight-pager/incident/ops && ls -la /home/me/midnight-pager/incident")).toBe('ls -la incident/ops && ls -la incident');
+    expect(shortPath('Logs: /a/b/incident/ops/orchestrator.txt and /a/b/out/POSTMORTEM.md')).toBe('Logs: incident/ops/orchestrator.txt and out/POSTMORTEM.md');
+    expect(shortPath('SELECT 1 FROM t WHERE a/b = 2')).toBe('SELECT 1 FROM t WHERE a/b = 2');
   });
 });

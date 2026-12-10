@@ -9,6 +9,7 @@ type Ev = { type: 'tool' | 'done' | 'error'; name?: string; input?: Row; text?: 
 const LABEL: Record<string, string> = {
   query_snowflake: 'Snowflake SQL', post_status_update: 'Status update → INCIDENT_STATUS',
   open_data_team_handoff: 'Handoff → DATA_TEAM_HANDOFFS', subagent: 'Subagent', shell: 'Shell', read: 'Read file', write: 'Write file',
+  manage_background_task: 'Background task', retrieve_context: 'Recover context',
 };
 const TOUR = [
   { id: 'page', text: '1. 03:00: revenue shows -38% overnight. Page the Strands Harness agent and watch it work.' },
@@ -18,9 +19,9 @@ const TOUR = [
   { id: 'how', text: '5. How it works: one create_harness() call, three tools, all data in Snowflake.' },
 ];
 
-/** Shows agent file paths relative to the demo folder (incident/..., out/...). */
+/** Shows every agent file path relative to the demo folder (incident/..., out/...), wherever it appears. */
 export function shortPath(p: unknown) {
-  return String(p ?? '').replace(/^.*?\/((incident|out)\/)/, '$1');
+  return String(p ?? '').replace(/(?:\/[\w.@-]+)+?\/(?=(?:incident|out)(?:\/|\b))/g, '');
 }
 
 export default function Page() {
@@ -123,7 +124,7 @@ export default function Page() {
                 </button>
                 {open === i && (e.name === 'query_snowflake'
                   ? <CodePanel title="The query the agent ran" code={String(e.input?.sql ?? '')} />
-                  : <pre className="code-panel" data-testid="tool-detail">{JSON.stringify(e.input, (_k, v) => (typeof v === 'string' && v.length > 700 ? v.slice(0, 700) + '…' : v), 2)}</pre>)}
+                  : <pre className="code-panel" data-testid="tool-detail">{shortPath(JSON.stringify(e.input, (_k, v) => (typeof v === 'string' && v.length > 700 ? v.slice(0, 700) + '…' : v), 2))}</pre>)}
               </li>
             ))}
           </ol>
@@ -157,8 +158,8 @@ export default function Page() {
             <CodePanel title="Evidence SQL from the agent" code={String(h.EVIDENCE_SQL)} />
             <p className="text-muted-foreground">Next: the finance data team opens this in CoCo, then builds, tests and backfills the fix.</p>
           </div>) : <p className="text-sm text-muted-foreground">No handoff yet.</p>)}
-        {tab === 'report' && <p className="whitespace-pre-wrap text-sm max-h-[28rem] overflow-auto" data-testid="report">{done?.text ?? "The agent's final answer, shown when a run finishes."}</p>}
-        {tab === 'postmortem' && <pre className="whitespace-pre-wrap text-sm max-h-[28rem] overflow-auto">{post ?? 'Written by the agent at the end of a run (out/POSTMORTEM.md).'}</pre>}
+        {tab === 'report' && <p className="whitespace-pre-wrap text-sm max-h-[28rem] overflow-auto" data-testid="report">{done?.text ? shortPath(done.text) : "The agent's final answer, shown when a run finishes."}</p>}
+        {tab === 'postmortem' && <pre className="whitespace-pre-wrap text-sm max-h-[28rem] overflow-auto">{post ? shortPath(post) : 'Written by the agent at the end of a run (out/POSTMORTEM.md).'}</pre>}
         <button data-testid="show-code" className="mt-3 text-sm underline" onClick={() => setShowCode(!showCode)}>{showCode ? 'Hide the code' : 'Show me the code'}</button>
         {showCode && <CodePanel title="The independent check (REVENUE_GAP view)" code={state?.code?.gap ?? ''} />}
       </section>

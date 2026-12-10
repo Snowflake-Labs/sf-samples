@@ -8,7 +8,7 @@ At 03:00 the exec revenue dashboard shows revenue down 38% overnight, and the bo
 
 ![Midnight Pager demo](midnight-pager.gif)
 
-**Measured:** on the recorded run the agent made 24 tool calls (12 Snowflake queries, 1 subagent delegation), posted 3 status updates and opened 1 handoff in about 4 minutes. It traced all 734 missing orders (EUR 299, GBP 286, JPY 149) to one join.
+**Measured:** on the recorded run the agent made 31 tool calls (19 Snowflake queries, 1 subagent delegation), posted 2 status updates and opened 1 handoff in about 6 minutes. It traced all 734 missing orders (EUR 299, GBP 286, JPY 149) to one join.
 
 ## Contents
 
@@ -34,12 +34,12 @@ At 03:00 the exec revenue dashboard shows revenue down 38% overnight, and the bo
 | Verdict | Data issue, not a real revenue drop |
 | Root cause found | PR #482 changed `FCT_REVENUE`'s FX join from LEFT to INNER on the night the FX vendor delivered only USD and CAD rates |
 | Orders the agent found missing | 734 of 1,965 on 2026-12-02 (EUR 299, GBP 286, JPY 149), matching the `REVENUE_GAP` view |
-| Impact the agent reported | $48,510.10 USD, priced at the prior day's (2026-12-01) FX rates; EMEA missing entirely, APAC reduced |
-| Tool calls | 24: 12 Snowflake queries, 1 subagent, 3 status updates, 1 handoff, file reads and shell |
+| Impact the agent reported | $48,510.09 USD at the prior day's (2026-12-01) FX rates: EUR $19,282.79, GBP $19,158.18, JPY $10,069.12; EMEA missing entirely, APAC reduced |
+| Tool calls | 31: 19 Snowflake queries, 1 subagent, 2 status updates, 1 handoff, plus file reads, shell and the postmortem write |
 | Writes to finance data | 0 (`tests/sql/03_agent_run.sql` checks the order count after the run) |
-| Wall time | About 4 minutes |
+| Wall time | About 6 minutes |
 
-Runs vary: an earlier run of the same incident took 41 tool calls and 26 queries and reached the same root cause and the same $48,510.10.
+Runs vary. Across the 5 runs whose output was kept, the agent took 24 to 41 tool calls (12 to 26 Snowflake queries); every run found the same root cause and put the impact at about $48,510 ($48,510.09 or $48,510.10, depending on how it rounded).
 
 ## Architecture
 
@@ -93,8 +93,8 @@ flowchart TB
 
 - **Least privilege.** `is_read_only()` in `src/pager.py` accepts one SELECT or WITH statement, but it is a guardrail, not a security boundary. For real use, run the agent as a role with SELECT on `RAW_ORDERS`, `FX_RATES` and `FCT_REVENUE` and INSERT on `INCIDENT_STATUS` and `DATA_TEAM_HANDOFFS` only.
 - **Model choice.** The demo uses `openai-gpt-5`. Through the Chat Completions endpoint, the Claude models tried here returned an empty reply after a tool result, so the agent loop stopped early.
-- **What the agent can touch.** Its built-in tools are `shell`, `read`, `write` and `subagent` (no `edit`, no web access). It writes one file, `out/POSTMORTEM.md`.
-- **Ops evidence** (logs, PR diff, Slack export, runbook) is synthetic and lives in `incident/`.
+- **What the agent can touch.** The demo enables the built-in tools `shell`, `read`, `write` and `subagent` (no `edit`, no web access). The harness also adds two by default: `manage_background_task` (list or cancel background work such as a subagent) and `retrieve_context` (fetch content that context management truncated or summarized). `tests/python` pins this exact list. The agent writes one file, `out/POSTMORTEM.md`.
+- **Ops evidence** is synthetic and lives in `incident/`: pipeline log and vendor status page in `ops/`, the PR diff and model in `dbt/`, a Slack export in `slack/`, and `RUNBOOK.md`.
 
 ## Recreate this demo
 
@@ -151,7 +151,7 @@ export SNOWFLAKE_PAT=<your programmatic access token>
 python3 src/pager.py
 ```
 
-One agent run takes a few minutes and makes one `openai-gpt-5` Chat Completions call per agent step (the recorded run made 24 tool calls). It posts status updates, opens a handoff and writes `out/POSTMORTEM.md`. You can also start it from the app.
+One agent run takes a few minutes and makes one `openai-gpt-5` Chat Completions call per agent step (the recorded run made 31 tool calls). It posts status updates, opens a handoff and writes `out/POSTMORTEM.md`. You can also start it from the app.
 
 ### 6. Verify with the tests
 
@@ -176,11 +176,11 @@ Open http://localhost:3000. The app reads your default Snowflake CLI connection 
 With the app open at http://localhost:3000:
 
 1. Before any run, the **Orders missing on 12-02** KPI reads 734 (EUR 299, GBP 286, JPY 149), straight from the `REVENUE_GAP` view.
-2. Click **Trigger the 3 a.m. page**. The agent's tool calls stream into the timeline and its status updates appear as rows land in `INCIDENT_STATUS`; the recorded run ended at 24 tool calls, 12 Snowflake queries and 3 status updates.
+2. Click **Trigger the 3 a.m. page**. The agent's tool calls stream into the timeline and its status updates appear as rows land in `INCIDENT_STATUS`; the recorded run ended at 31 tool calls, 19 Snowflake queries and 2 status updates.
 3. Click any **Snowflake SQL** step to see the exact read-only query the agent ran.
-4. Open **Handoff to the data team**: root cause (PR #482's INNER JOIN on the night only USD and CAD rates arrived), 734 dropped orders, about $48.51k at prior-day FX, the requested fix and the agent's evidence SQL.
+4. Open **Handoff to the data team**: root cause (PR #482's INNER JOIN on the night only USD and CAD rates arrived), 734 dropped orders, $48,510.09 at prior-day FX, the requested fix and the agent's evidence SQL.
 5. Open **Final report** and **POSTMORTEM.md** for the agent's write-up, then **How it works** for the six-box flow and the `create_harness()` call.
-6. Click **Reset incident** to call `SEED_INCIDENT()` and run it again. Across 3 runs so far, the agent took 24 to 41 tool calls but reached the same root cause and the same $48,510.10 each time.
+6. Click **Reset incident** to call `SEED_INCIDENT()` and run it again. Across the 5 runs whose output was kept, the agent took 24 to 41 tool calls but found the same root cause and an impact of about $48,510 every time.
 
 ### 9. Clean up
 
