@@ -1,0 +1,1 @@
+FXFeedCo status page, 2026-12-02 04:30 UTC: Degraded. EU rate publication delayed due to upstream ECB reference-rate outage. Partial file (USD-pegged pairs) to be published; full file ETA 09:00 UTC.
