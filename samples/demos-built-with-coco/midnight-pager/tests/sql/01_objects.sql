@@ -1,0 +1,4 @@
+-- Objects exist. Expect 0 rows.
+WITH need(n) AS (SELECT column1 FROM VALUES ('RAW_ORDERS'),('FX_RATES'),('FCT_REVENUE'),('INCIDENT_STATUS'),('DATA_TEAM_HANDOFFS'),('REVENUE_GAP'))
+SELECT 'FAIL missing ' || n AS result FROM need
+WHERE n NOT IN (SELECT table_name FROM COCO_DEMOS.INFORMATION_SCHEMA.TABLES WHERE table_schema = 'MIDNIGHT_PAGER');

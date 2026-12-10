@@ -1,0 +1,12 @@
+commit 9f3e1ac  (merged 2026-12-01 22:47 UTC by @jlin, approved by @rpatel)
+    refactor(fct_revenue): drop rows with null currency to fix #471 (NaN in finance export)
+
+--- a/models/marts/fct_revenue.sql
++++ b/models/marts/fct_revenue.sql
+@@ -3,7 +3,7 @@
+-       round(sum(o.amount * coalesce(f.usd_rate, 0)), 2) as revenue_usd
++       round(sum(o.amount * f.usd_rate), 2) as revenue_usd
+ from {{ ref('stg_orders') }} o
+-left join {{ ref('stg_fx_rates') }} f
++join {{ ref('stg_fx_rates') }} f          -- PR #482: was LEFT JOIN
+   on f.rate_date = o.order_date and f.currency = o.currency
