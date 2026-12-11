@@ -4,6 +4,7 @@ I take an idea from AI news or a new Snowflake release, build it in Snowflake wi
 
 | Demo | What it shows | Snowflake features |
 |------|---------------|--------------------|
+| [composable-semantic-layer](composable-semantic-layer) | Define net revenue once in a semantic view, IMPORTS it into finance and sales views, and watch a copy-pasted view drift | Composable semantic views (IMPORTS), SEMANTIC_VIEW queries, Cortex Analyst REST API, data metric functions |
 | [search-smuggling-audit](search-smuggling-audit) | Audit the search queries an agent writes: answer-first queries smuggle the guess and pull the outdated doc; a Cortex Search attribute filter fixes it | AI_COMPLETE with structured output, AI_FILTER, Cortex Search attribute filters, dynamic tables |
 | [midnight-pager](midnight-pager) | A Strands Harness agent triages a revenue incident from read-only Snowflake data and hands the fix to the data team | Strands Harness (open source), Cortex REST API, Python stored procedures, views |
 | [ledger-proposals](ledger-proposals) | The AI proposes a ledger account; only the owner's approval posts it | AI_CLASSIFY, stored procedures, dynamic tables |
