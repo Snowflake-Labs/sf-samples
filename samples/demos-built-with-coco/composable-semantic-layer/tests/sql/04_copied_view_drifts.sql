@@ -1,0 +1,2 @@
+-- The copy-pasted view carries its own revenue rule and disagrees with the shared one.
+SELECT IFF((SELECT SUM(NET_REVENUE) FROM SEMANTIC_VIEW(COCO_DEMOS.COMPOSABLE_SEMANTIC_LAYER.SV_SALES_COPIED METRICS sales_order.net_revenue)) > (SELECT SUM(NET_REVENUE) FROM SEMANTIC_VIEW(COCO_DEMOS.COMPOSABLE_SEMANTIC_LAYER.SV_CORE_REVENUE METRICS sales_order.net_revenue)),'PASS','FAIL');
