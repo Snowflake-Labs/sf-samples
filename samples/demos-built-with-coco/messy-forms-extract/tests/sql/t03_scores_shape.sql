@@ -1,0 +1,3 @@
+-- PASS when all 84 extracted claim fields have a score between 0 and 1
+SELECT IFF(COUNT(*) = 84 AND COUNT_IF(SCORE IS NULL OR SCORE < 0 OR SCORE > 1) = 0, 'PASS', 'FAIL') AS RESULT
+FROM COCO_DEMOS.MESSY_FORMS_EXTRACT.EXTRACTED_FIELD;
