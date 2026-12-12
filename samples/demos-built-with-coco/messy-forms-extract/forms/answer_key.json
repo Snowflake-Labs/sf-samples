@@ -1,0 +1,422 @@
+[
+ {
+  "form_id": 1,
+  "file_name": "claim_01.png",
+  "fields": {
+   "claim_number": "WC-2026-1040",
+   "customer_name": "Maria Okafor",
+   "purchase_date": "2026-06-17",
+   "product": "Laptop",
+   "issues": "Cracked screen, Water damage",
+   "express_shipping": "yes",
+   "total": "292.00"
+  },
+  "parts": [
+   {
+    "part": "Battery pack",
+    "qty": "2",
+    "unit_price": "79.50",
+    "line_total": "159.00"
+   },
+   {
+    "part": "Charging port",
+    "qty": "2",
+    "unit_price": "34.00",
+    "line_total": "68.00"
+   },
+   {
+    "part": "Labor (1 hr)",
+    "qty": "1",
+    "unit_price": "",
+    "line_total": "65.00"
+   }
+  ]
+ },
+ {
+  "form_id": 2,
+  "file_name": "claim_02.png",
+  "fields": {
+   "claim_number": "WC-2026-1047",
+   "customer_name": "Jonas Lindqvist",
+   "purchase_date": "2026-07-17",
+   "product": "Phone",
+   "issues": "Cracked screen",
+   "express_shipping": "no",
+   "total": "87.00"
+  },
+  "parts": [
+   {
+    "part": "Back cover",
+    "qty": "1",
+    "unit_price": "22.00",
+    "line_total": "22.00"
+   },
+   {
+    "part": "Labor (1 hr)",
+    "qty": "1",
+    "unit_price": "",
+    "line_total": "65.00"
+   }
+  ]
+ },
+ {
+  "form_id": 3,
+  "file_name": "claim_03.png",
+  "fields": {
+   "claim_number": "WC-2026-1054",
+   "customer_name": "Priya Raman",
+   "purchase_date": "2026-08-03",
+   "product": "Tablet",
+   "issues": "Water damage",
+   "express_shipping": "yes",
+   "total": "230.00"
+  },
+  "parts": [
+   {
+    "part": "Charging port",
+    "qty": "2",
+    "unit_price": "34.00",
+    "line_total": "68.00"
+   },
+   {
+    "part": "Battery pack",
+    "qty": "1",
+    "unit_price": "79.50",
+    "line_total": "79.50"
+   },
+   {
+    "part": "Speaker module",
+    "qty": "2",
+    "unit_price": "",
+    "line_total": "82.50"
+   }
+  ]
+ },
+ {
+  "form_id": 4,
+  "file_name": "claim_04.png",
+  "fields": {
+   "claim_number": "WC-2026-1061",
+   "customer_name": "Tom Becker",
+   "purchase_date": "2026-08-26",
+   "product": "Headphones",
+   "issues": "Will not power on",
+   "express_shipping": "yes",
+   "total": "342.25"
+  },
+  "parts": [
+   {
+    "part": "Charging port",
+    "qty": "2",
+    "unit_price": "34.00",
+    "line_total": "68.00"
+   },
+   {
+    "part": "Back cover",
+    "qty": "2",
+    "unit_price": "22.00",
+    "line_total": "44.00"
+   },
+   {
+    "part": "Display panel",
+    "qty": "1",
+    "unit_price": "",
+    "line_total": "189.00"
+   },
+   {
+    "part": "Speaker module",
+    "qty": "1",
+    "unit_price": "41.25",
+    "line_total": "41.25"
+   }
+  ]
+ },
+ {
+  "form_id": 5,
+  "file_name": "claim_05.png",
+  "fields": {
+   "claim_number": "WC-2026-1068",
+   "customer_name": "Aiko Tanaka",
+   "purchase_date": "2026-10-28",
+   "product": "Laptop",
+   "issues": "Cracked screen",
+   "express_shipping": "yes",
+   "total": "135.50"
+  },
+  "parts": [
+   {
+    "part": "Battery pack",
+    "qty": "1",
+    "unit_price": "79.50",
+    "line_total": "79.50"
+   },
+   {
+    "part": "Charging port",
+    "qty": "1",
+    "unit_price": "34.00",
+    "line_total": "34.00"
+   },
+   {
+    "part": "Back cover",
+    "qty": "1",
+    "unit_price": "",
+    "line_total": "22.00"
+   }
+  ]
+ },
+ {
+  "form_id": 6,
+  "file_name": "claim_06.png",
+  "fields": {
+   "claim_number": "WC-2026-1075",
+   "customer_name": "Luis Moreno",
+   "purchase_date": "2026-07-21",
+   "product": "Phone",
+   "issues": "Cracked screen",
+   "express_shipping": "yes",
+   "total": "153.25"
+  },
+  "parts": [
+   {
+    "part": "Speaker module",
+    "qty": "1",
+    "unit_price": "41.25",
+    "line_total": "41.25"
+   },
+   {
+    "part": "Back cover",
+    "qty": "2",
+    "unit_price": "22.00",
+    "line_total": "44.00"
+   },
+   {
+    "part": "Charging port",
+    "qty": "2",
+    "unit_price": "",
+    "line_total": "68.00"
+   }
+  ]
+ },
+ {
+  "form_id": 7,
+  "file_name": "claim_07.png",
+  "fields": {
+   "claim_number": "WC-2026-1082",
+   "customer_name": "Grace Holloway",
+   "purchase_date": "2026-10-18",
+   "product": "Tablet",
+   "issues": "Cracked screen",
+   "express_shipping": "yes",
+   "total": "309.75"
+  },
+  "parts": [
+   {
+    "part": "Battery pack",
+    "qty": "1",
+    "unit_price": "79.50",
+    "line_total": "79.50"
+   },
+   {
+    "part": "Speaker module",
+    "qty": "1",
+    "unit_price": "41.25",
+    "line_total": "41.25"
+   },
+   {
+    "part": "Display panel",
+    "qty": "1",
+    "unit_price": "",
+    "line_total": "189.00"
+   }
+  ]
+ },
+ {
+  "form_id": 8,
+  "file_name": "claim_08.png",
+  "fields": {
+   "claim_number": "WC-2026-1089",
+   "customer_name": "Omar Haddad",
+   "purchase_date": "2026-10-11",
+   "product": "Headphones",
+   "issues": "Water damage",
+   "express_shipping": "no",
+   "total": "439.75"
+  },
+  "parts": [
+   {
+    "part": "Labor (1 hr)",
+    "qty": "2",
+    "unit_price": "",
+    "line_total": "130.00"
+   },
+   {
+    "part": "Display panel",
+    "qty": "1",
+    "unit_price": "189.00",
+    "line_total": "189.00"
+   },
+   {
+    "part": "Battery pack",
+    "qty": "1",
+    "unit_price": "79.50",
+    "line_total": "79.50"
+   },
+   {
+    "part": "Speaker module",
+    "qty": "1",
+    "unit_price": "41.25",
+    "line_total": "41.25"
+   }
+  ]
+ },
+ {
+  "form_id": 9,
+  "file_name": "claim_09.png",
+  "fields": {
+   "claim_number": "WC-2026-1096",
+   "customer_name": "Nina Petrova",
+   "purchase_date": "2026-09-24",
+   "product": "Laptop",
+   "issues": "Will not power on, Water damage",
+   "express_shipping": "no",
+   "total": "374.25"
+  },
+  "parts": [
+   {
+    "part": "Speaker module",
+    "qty": "1",
+    "unit_price": "41.25",
+    "line_total": "41.25"
+   },
+   {
+    "part": "Labor (1 hr)",
+    "qty": "2",
+    "unit_price": "65.00",
+    "line_total": "130.00"
+   },
+   {
+    "part": "Battery pack",
+    "qty": "2",
+    "unit_price": "79.50",
+    "line_total": "159.00"
+   },
+   {
+    "part": "Back cover",
+    "qty": "2",
+    "unit_price": "",
+    "line_total": "44.00"
+   }
+  ]
+ },
+ {
+  "form_id": 10,
+  "file_name": "claim_10.png",
+  "fields": {
+   "claim_number": "WC-2026-1103",
+   "customer_name": "Sam Whitfield",
+   "purchase_date": "2026-07-23",
+   "product": "Phone",
+   "issues": "Cracked screen, Battery",
+   "express_shipping": "yes",
+   "total": "587.50"
+  },
+  "parts": [
+   {
+    "part": "Display panel",
+    "qty": "2",
+    "unit_price": "189.00",
+    "line_total": "378.00"
+   },
+   {
+    "part": "Labor (1 hr)",
+    "qty": "2",
+    "unit_price": "65.00",
+    "line_total": "130.00"
+   },
+   {
+    "part": "Battery pack",
+    "qty": "1",
+    "unit_price": "",
+    "line_total": "79.50"
+   }
+  ]
+ },
+ {
+  "form_id": 11,
+  "file_name": "claim_11.png",
+  "fields": {
+   "claim_number": "WC-2026-1110",
+   "customer_name": "Elena Rossi",
+   "purchase_date": "2026-06-17",
+   "product": "Tablet",
+   "issues": "Battery",
+   "express_shipping": "no",
+   "total": "256.50"
+  },
+  "parts": [
+   {
+    "part": "Labor (1 hr)",
+    "qty": "1",
+    "unit_price": "",
+    "line_total": "65.00"
+   },
+   {
+    "part": "Charging port",
+    "qty": "2",
+    "unit_price": "34.00",
+    "line_total": "68.00"
+   },
+   {
+    "part": "Back cover",
+    "qty": "2",
+    "unit_price": "22.00",
+    "line_total": "44.00"
+   },
+   {
+    "part": "Battery pack",
+    "qty": "1",
+    "unit_price": "79.50",
+    "line_total": "79.50"
+   }
+  ]
+ },
+ {
+  "form_id": 12,
+  "file_name": "claim_12.png",
+  "fields": {
+   "claim_number": "WC-2026-1117",
+   "customer_name": "Kwame Mensah",
+   "purchase_date": "2026-09-23",
+   "product": "Headphones",
+   "issues": "Cracked screen, Battery",
+   "express_shipping": "no",
+   "total": "404.00"
+  },
+  "parts": [
+   {
+    "part": "Battery pack",
+    "qty": "2",
+    "unit_price": "",
+    "line_total": "159.00"
+   },
+   {
+    "part": "Charging port",
+    "qty": "1",
+    "unit_price": "34.00",
+    "line_total": "34.00"
+   },
+   {
+    "part": "Display panel",
+    "qty": "1",
+    "unit_price": "189.00",
+    "line_total": "189.00"
+   },
+   {
+    "part": "Back cover",
+    "qty": "1",
+    "unit_price": "22.00",
+    "line_total": "22.00"
+   }
+  ]
+ }
+]
