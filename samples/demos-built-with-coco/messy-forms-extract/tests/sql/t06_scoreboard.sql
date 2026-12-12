@@ -1,0 +1,3 @@
+-- PASS when the scoreboard has the 7 claim fields and accuracy is a fraction
+SELECT IFF(COUNT(*) = 7 AND COUNT_IF(CORRECT > FIELDS OR FIELDS <> 12) = 0, 'PASS', 'FAIL') AS RESULT
+FROM COCO_DEMOS.MESSY_FORMS_EXTRACT.EXTRACTION_SCOREBOARD;
