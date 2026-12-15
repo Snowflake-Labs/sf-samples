@@ -102,6 +102,7 @@ If it doesn't fit neatly into one of those — or crosses multiple areas — thi
 | [iceberg_cortex](samples/iceberg_cortex) | Cortex LLM functions on Iceberg tables with data sharing |
 | [dynamic_iceberg_tables](samples/dynamic_iceberg_tables) | Creating and managing dynamic Iceberg tables |
 | [vhol-iceberg-snowflake-catalog](samples/vhol-iceberg-snowflake-catalog) | Hands-on lab for Iceberg tables with Snowflake-managed catalog |
+| [horizon-externally-managed-iceberg](samples/horizon-externally-managed-iceberg) | AWS Glue Iceberg tables read and written from Spark through Horizon Catalog, with Snowflake RBAC, vended credentials and policies |
 
 ### Data Engineering
 
