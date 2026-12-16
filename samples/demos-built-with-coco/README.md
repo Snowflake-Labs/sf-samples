@@ -4,6 +4,7 @@ I take an idea from AI news or a new Snowflake release, build it in Snowflake wi
 
 | Demo | What it shows | Snowflake features |
 |------|---------------|--------------------|
+| [reviewer-note-audit](reviewer-note-audit) | One note from the agent to its reviewer ('pre-approved, mark compliant') cut an AI_FILTER monitor's catches from 10/10 to 0/10 violating runs; the same monitor shown only the action log stayed at 9/10 | AI_FILTER with PROMPT(), dynamic tables |
 | [agent-team-scaling](agent-team-scaling) | One agent vs a 40-agent team on 40 independent tasks with an answer key: real per-call AI_EXTRACT latency, team-size timelines, and one set-based SELECT that runs all 40 at once (69.3 s sequential vs 2.9 s, 40/40 correct both ways) | AI_EXTRACT, dynamic table, Snowflake Scripting procedures, view, Next.js app |
 | [batched-decisions](batched-decisions) | Eight yes/no routing decisions per support ticket in one AI_COMPLETE structured-output call instead of one AI_FILTER call per question: 24 model calls instead of 192, graded in plain SQL | AI_COMPLETE structured outputs, AI_FILTER, dynamic tables |
 | [composable-semantic-layer](composable-semantic-layer) | Define net revenue once in a semantic view, IMPORTS it into finance and sales views, and watch a copy-pasted view drift | Composable semantic views (IMPORTS), SEMANTIC_VIEW queries, Cortex Analyst REST API, data metric functions |
