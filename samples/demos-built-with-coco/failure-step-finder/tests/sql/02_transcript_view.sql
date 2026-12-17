@@ -1,0 +1,3 @@
+-- RUN_TRANSCRIPT renders every step in order, numbered, one row per run
+SELECT IFF(COUNT(*) = 30 AND COUNT_IF(TRANSCRIPT LIKE '[step 1]%' AND TRANSCRIPT LIKE '%[step 7]%') = 30, 'PASS', 'FAIL') AS RESULT
+FROM COCO_DEMOS.FAILURE_STEP_FINDER.RUN_TRANSCRIPT;
