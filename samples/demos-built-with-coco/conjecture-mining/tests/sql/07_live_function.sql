@@ -1,0 +1,1 @@
+SELECT IFF(ARRAY_SIZE(COCO_DEMOS.CONJECTURE_MINING.PROPOSE_CONJECTURES('claude-haiku-4-5','drug uptake'):conjectures)>=1,'PASS','FAIL');
