@@ -1,0 +1,2 @@
+-- PASS when every request has a gate verdict
+SELECT IFF(COUNT(*)=40 AND COUNT_IF(is_standard IS NULL)=0,'PASS','FAIL') FROM COCO_DEMOS.HIDDEN_EXCEPTION_GATE.GATE_CHECKS;

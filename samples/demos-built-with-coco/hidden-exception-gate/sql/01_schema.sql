@@ -1,0 +1,2 @@
+CREATE SCHEMA IF NOT EXISTS COCO_DEMOS.HIDDEN_EXCEPTION_GATE COMMENT='Demo: hidden exceptions - AI_COMPLETE drafts refund decisions, SQL grades them vs an answer key, AI_FILTER gates non-standard cases to a human; dynamic table scoreboard';
+CREATE TABLE IF NOT EXISTS COCO_DEMOS.HIDDEN_EXCEPTION_GATE.REFUND_REQUESTS (request_id STRING PRIMARY KEY, order_id STRING NOT NULL, order_amount NUMBER(10,2) NOT NULL, days_since_delivery INT NOT NULL, message STRING NOT NULL, exception_kind STRING, expected_action STRING NOT NULL, expected_refund NUMBER(10,2));
