@@ -1,0 +1,276 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* dark: utilities follow the .dark class set by components/theme-provider.tsx */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * THEMING
+ * -------
+ * Every color is a CSS variable: light values in :root, dark overrides in .dark.
+ * These are a neutral starting point, not a house style. Replace them with the
+ * app's own palette (both blocks); components, focus rings and charts follow.
+ * Use tokens (bg-card, text-muted-foreground, border, bg-chart-2...) rather than
+ * hard-coded colors so dark mode keeps working.
+ */
+
+@layer base {
+  :root {
+    /* Accent used by the welcome page and the first chart series. */
+    --brand: #6d5bd0;
+
+    --background: #ffffff;
+    --foreground: #1e222a;
+    --card: #ffffff;
+    --card-foreground: #1e222a;
+    --popover: #ffffff;
+    --popover-foreground: #1e222a;
+
+    --primary: #1a6ce7;
+    --primary-foreground: #ffffff;
+    --secondary: #f2f4f7;
+    --secondary-foreground: #1e222a;
+    --muted: #f6f7f9;
+    --muted-foreground: #5f6776;
+    --accent: #eef1f5;
+    --accent-foreground: #1e222a;
+    --destructive: #d1242f;
+    --destructive-foreground: #ffffff;
+    --border: #e1e4ea;
+    --input: #d5d9e0;
+    --ring: #1a6ce7;
+    --radius: 0.5rem;
+
+    --success: #13804b;
+    --warning: #b25e09;
+
+    /* Chart series stay distinct from each other in both modes. */
+    --chart-1: var(--brand);
+    --chart-2: #5b5fd6;
+    --chart-3: #e0951c;
+    --chart-4: #1f9d6b;
+    --chart-5: #d9486f;
+    --chart-grid: #eceef2;
+    --chart-axis: #6b7280;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-brand: var(--brand);
+  /* System font stacks by default; each app picks its own fonts (README, Designing the app). */
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Menlo, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  .dark {
+    --background: #111318;
+    --foreground: #e7e9ed;
+    --card: #171a20;
+    --card-foreground: #e7e9ed;
+    --popover: #1c2027;
+    --popover-foreground: #e7e9ed;
+    --primary: #4c8ff5;
+    --primary-foreground: #0b1220;
+    --secondary: #1f232b;
+    --secondary-foreground: #e7e9ed;
+    --muted: #1a1d24;
+    --muted-foreground: #9aa1ae;
+    --accent: #232831;
+    --accent-foreground: #e7e9ed;
+    --destructive: #f0616a;
+    --destructive-foreground: #111318;
+    --border: #2a2f38;
+    --input: #343a45;
+    --ring: #4c8ff5;
+    --success: #3fc285;
+    --warning: #f0a83c;
+    --chart-2: #8b8ff0;
+    --chart-3: #f2b04a;
+    --chart-4: #45c493;
+    --chart-5: #f07a99;
+    --chart-grid: #23272f;
+    --chart-axis: #8d94a1;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Motion: sections rise in once; bars grow from their baseline. Off under reduced motion. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@utility animate-rise {
+  animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@utility animate-grow-x {
+  animation: grow-x 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-grow-x {
+    animation: none;
+  }
+}
+
+/* Stage Kit: append to app/globals.css. A dark stage with one accent per demo.
+ * Set the accent on the shell: <StoryShell accent="#f5a524" ...>. Never use Snowflake blue (#29B5E8). */
+.stage, .stage-scope {
+  --stage-bg: #0a0c10;
+  --stage-panel: #11141a;
+  --stage-raise: #171b23;
+  --stage-line: #252a35;
+  --stage-text: #e8eaf0;
+  --stage-dim: #8a92a6;
+  --good: #34d399;
+  --bad: #fb7185;
+  --warn: #fbbf24;
+  --stage-glass-edge: rgba(255, 255, 255, .08);
+  --stage-glass-hi: rgba(255, 255, 255, .06);
+}
+.stage {
+  /* Ambient light behind the glass: two soft accent glows the frosted panels blur. */
+  background:
+    radial-gradient(1100px 520px at 78% -8%, color-mix(in oklab, var(--accent-stage) 16%, transparent), transparent 62%),
+    radial-gradient(800px 600px at -6% 108%, color-mix(in oklab, var(--accent-stage) 9%, transparent), transparent 60%),
+    var(--stage-bg);
+  background-attachment: fixed;
+  color: var(--stage-text);
+  color-scheme: dark;
+}
+/* Glass: translucent, frosted panels with a lit top edge. Raised surfaces stay a touch more opaque. */
+.stage-panel, .stage-glass {
+  background: color-mix(in oklab, var(--stage-panel) 66%, transparent);
+  border: 1px solid var(--stage-glass-edge);
+  border-radius: 16px;
+  /* Standard property only: Next's CSS optimizer drops the pair when the -webkit- twin is also written. */
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 0 var(--stage-glass-hi), 0 18px 50px -30px rgba(0, 0, 0, .6);
+}
+.stage-glass { border-radius: 14px; }
+.stage-raise { background: color-mix(in oklab, var(--stage-raise) 80%, transparent); border: 1px solid var(--stage-line); border-radius: 12px; box-shadow: inset 0 1px 0 var(--stage-glass-hi); }
+.stage-dim { color: var(--stage-dim); }
+.stage-accent { color: var(--accent-ink, var(--accent-stage)); }
+.stage-glow {
+  border-color: color-mix(in oklab, var(--accent-stage) 60%, transparent);
+  box-shadow: 0 12px 40px -14px color-mix(in oklab, var(--accent-stage) 55%, transparent);
+}
+.stage-kbd { font: 600 11px/1 var(--font-mono); padding: 3px 6px; border-radius: 6px; border: 1px solid var(--stage-line); background: var(--stage-raise); color: var(--stage-dim); }
+.stage-btn {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1rem; border-radius: 10px; font-weight: 600; font-size: .875rem;
+  background: var(--accent-stage); color: #0a0c10; transition: transform .12s, filter .12s;
+}
+.stage-btn:hover:not(:disabled) { filter: brightness(1.08); }
+.stage-btn:active:not(:disabled) { transform: translateY(1px); }
+.stage-btn:disabled { opacity: .55; }
+.stage-ghost { background: transparent; color: var(--stage-text); border: 1px solid var(--stage-line); }
+.stage-why { text-decoration: underline dotted color-mix(in oklab, var(--accent-stage) 70%, transparent); text-underline-offset: 6px; cursor: help; }
+.stage-why:hover { text-decoration-style: solid; }
+
+@keyframes stage-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.stage-in { animation: stage-in .45s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes stage-pop { 0% { opacity: 0; transform: scale(.85); } 70% { transform: scale(1.04); } 100% { opacity: 1; transform: none; } }
+.stage-pop { animation: stage-pop .35s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes flow-dash { to { stroke-dashoffset: -24; } }
+.flow-live { stroke-dasharray: 6 6; animation: flow-dash .8s linear infinite; }
+/* Two-way edges pulse in place (arrowheads at both ends carry the direction). */
+@keyframes flow-both { 50% { opacity: .45; } }
+.flow-live-both { stroke-dasharray: 6 6; animation: flow-both 1.6s ease-in-out infinite; }
+@keyframes stage-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent-stage) 60%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+.stage-pulse { animation: stage-pulse 1.4s ease-out infinite; }
+@keyframes stage-drawer { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.stage-drawer { animation: stage-drawer .28s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes scanline { 0% { top: -6rem; } 100% { top: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .stage-in, .stage-pop, .flow-live, .flow-live-both, .stage-pulse, .stage-drawer, [class*='scanline'] { animation: none; }
+}
+
+/* Reduced transparency: solid panels, no blur. */
+@media (prefers-reduced-transparency: reduce) {
+  .stage-panel, .stage-glass, .stage-raise { backdrop-filter: none; background: var(--stage-panel); }
+}
+
+/* Light theme (data-theme="light" on .stage and <html>): for projectors and bright rooms. Accent text uses a
+   darker ink of the accent so amber or lime stays readable on white. */
+[data-theme='light'].stage, [data-theme='light'] .stage, [data-theme='light'].stage-scope {
+  --stage-bg: #f4f5f8;
+  --stage-panel: #ffffff;
+  --stage-raise: #f0f2f6;
+  --stage-line: #d9dde6;
+  --stage-text: #10131a;
+  --stage-dim: #5b6375;
+  --good: #059669;
+  --bad: #e11d48;
+  --warn: #b45309;
+  --stage-glass-edge: rgba(16, 19, 26, .08);
+  --stage-glass-hi: rgba(255, 255, 255, .9);
+  --accent-ink: color-mix(in oklab, var(--accent-stage) 62%, #10131a);
+  color-scheme: light;
+}
+[data-theme='light'] .stage-panel, [data-theme='light'] .stage-glass { box-shadow: inset 0 1px 0 var(--stage-glass-hi), 0 18px 40px -28px rgba(16, 19, 26, .35); }
+/* The few dark-only Tailwind overlays used in apps, mapped to ink-on-white equivalents. */
+[data-theme='light'] .stage .bg-white\/\[\.03\], [data-theme='light'] .stage .hover\:bg-white\/\[\.03\]:hover { background-color: rgba(16, 19, 26, .04); }
+[data-theme='light'] .stage .bg-white\/\[\.05\], [data-theme='light'] .stage .bg-white\/\[\.06\], [data-theme='light'] .stage .bg-white\/\[\.08\] { background-color: rgba(16, 19, 26, .06); }
+[data-theme='light'] .stage .bg-white\/\[\.12\] { background-color: rgba(16, 19, 26, .1); }
+[data-theme='light'] .stage .bg-black\/30, [data-theme='light'] .stage .bg-black\/40, [data-theme='light'] .stage .bg-black\/50 { background-color: rgba(16, 19, 26, .05); }
+[data-theme='light'] .stage-kbd { background: #fff; }
+
+/* Social frames (?frame=square | ?frame=portrait): record at 1080x1080 or 1080x1350. No rail; a compact
+   header, bigger type, the step text as a caption. The stage fills the frame exactly. */
+.stage-frame { height: 100vh; overflow: hidden; display: flex; flex-direction: column; padding: 36px 40px 28px; gap: 18px; font-size: 18px; }
+.stage-frame .stage-frame-main { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 16px; zoom: 1.12; }
+.stage-frame[data-frame='portrait'] .stage-frame-main { zoom: 1.18; }
