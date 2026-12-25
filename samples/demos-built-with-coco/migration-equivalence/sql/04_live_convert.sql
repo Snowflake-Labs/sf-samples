@@ -24,9 +24,15 @@ BEGIN
 END;
 $$;
 
--- App read model: one row per routine with both conversions and verdicts
-CREATE VIEW IF NOT EXISTS ROUTINE_VERDICTS AS
+-- App read model: one row per routine with AIM's conversion, both AI prompts' conversions, verdicts and AIM's EWIs
+CREATE TABLE IF NOT EXISTS AIM_EWIS (routine_id VARCHAR, code VARCHAR, message VARCHAR);
+CREATE OR REPLACE VIEW ROUTINE_VERDICTS AS
 SELECT l.routine_id, l.purpose, l.trap, l.tsql, l.reference_sql,
+  MAX(IFF(c.strategy='AIM', c.snowflake_sql, NULL)) AS aim_sql,
+  BOOLOR_AGG(IFF(e.strategy='AIM', e.compiles, FALSE)) AS aim_compiles,
+  BOOLOR_AGG(IFF(e.strategy='AIM', e.equivalent, FALSE)) AS aim_equivalent,
+  MAX(IFF(e.strategy='AIM', e.diff_rows, NULL)) AS aim_diff_rows,
+  MAX(IFF(e.strategy='AIM', e.error, NULL)) AS aim_error,
   MAX(IFF(c.strategy='LITERAL', c.snowflake_sql, NULL)) AS literal_sql,
   BOOLOR_AGG(IFF(e.strategy='LITERAL', e.compiles, FALSE)) AS literal_compiles,
   BOOLOR_AGG(IFF(e.strategy='LITERAL', e.equivalent, FALSE)) AS literal_equivalent,
@@ -36,10 +42,12 @@ SELECT l.routine_id, l.purpose, l.trap, l.tsql, l.reference_sql,
   BOOLOR_AGG(IFF(e.strategy='SEMANTICS', e.compiles, FALSE)) AS semantics_compiles,
   BOOLOR_AGG(IFF(e.strategy='SEMANTICS', e.equivalent, FALSE)) AS semantics_equivalent,
   MAX(IFF(e.strategy='SEMANTICS', e.diff_rows, NULL)) AS semantics_diff_rows,
-  MAX(IFF(e.strategy='SEMANTICS', e.error, NULL)) AS semantics_error
+  MAX(IFF(e.strategy='SEMANTICS', e.error, NULL)) AS semantics_error,
+  MAX(w.aim_ewis) AS aim_ewis
 FROM LEGACY_ROUTINES l
 LEFT JOIN CONVERSIONS c ON c.routine_id = l.routine_id
 LEFT JOIN EQUIVALENCE_RESULTS e ON e.routine_id = c.routine_id AND e.strategy = c.strategy
+LEFT JOIN (SELECT routine_id, LISTAGG(DISTINCT code, ', ') AS aim_ewis FROM AIM_EWIS GROUP BY routine_id) w ON w.routine_id = l.routine_id
 GROUP BY 1,2,3,4,5;
 
 CALL CONVERT_AND_CHECK('R09', 'LITERAL');

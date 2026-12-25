@@ -5,7 +5,7 @@ import { StoryShell } from '@/components/stage/shell';
 describe('views', () => {
   it('How it works names the real objects', () => {
     const html = renderToString(<HowItWorks />);
-    for (const n of ['LEGACY_ROUTINES', 'AI_COMPLETE', 'CONVERSIONS', 'IS_SAFE_SELECT', 'CHECK_EQUIVALENCE', 'SCOREBOARD']) expect(html).toContain(n);
+    for (const n of ['LEGACY_ROUTINES', 'SnowConvert AI (AIM)', 'AIM_EWIS', 'AI_COMPLETE', 'CONVERSIONS', 'IS_SAFE_SELECT', 'CHECK_EQUIVALENCE', 'SCOREBOARD']) expect(html).toContain(n);
     expect(NODES.find((n) => n.kind === 'app')?.label).toBe('This app');
   });
   it('story shell renders the steps in the rail', () => {
