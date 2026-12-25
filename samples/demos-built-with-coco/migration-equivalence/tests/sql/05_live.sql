@@ -1,0 +1,3 @@
+-- returns 0 rows when correct
+SELECT 'view rows' WHERE (SELECT COUNT(*) FROM ROUTINE_VERDICTS) <> 12
+UNION ALL SELECT 'unknown routine rejected' WHERE NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.PROCEDURES WHERE procedure_name = 'CONVERT_AND_CHECK');
