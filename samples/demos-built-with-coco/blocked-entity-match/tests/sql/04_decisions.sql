@@ -1,0 +1,4 @@
+-- PASS when every candidate pair has one boolean AI_FILTER decision and the batch stayed under 200 model calls.
+SELECT IFF(COUNT(*) = (SELECT COUNT(*) FROM COCO_DEMOS.BLOCKED_ENTITY_MATCH.CANDIDATE_PAIR)
+       AND COUNT_IF(IS_MATCH IS NULL) = 0 AND COUNT(*) <= 200, 'PASS', 'FAIL') AS RESULT
+FROM COCO_DEMOS.BLOCKED_ENTITY_MATCH.MATCH_DECISION;
