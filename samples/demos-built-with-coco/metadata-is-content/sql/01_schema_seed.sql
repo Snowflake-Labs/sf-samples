@@ -1,0 +1,48 @@
+-- 01: schema + seed session metadata (synthetic; fictional app Lumen Chat)
+CREATE SCHEMA IF NOT EXISTS COCO_DEMOS.METADATA_IS_CONTENT;
+CREATE TABLE IF NOT EXISTS COCO_DEMOS.METADATA_IS_CONTENT.SESSION_METADATA (
+  SESSION_ID NUMBER NOT NULL PRIMARY KEY, CHAT_TITLE VARCHAR NOT NULL, PAGE_URL VARCHAR NOT NULL,
+  CITY VARCHAR NOT NULL, COUNTRY VARCHAR NOT NULL, CAPTURED_AT TIMESTAMP_NTZ NOT NULL);
+CREATE TABLE IF NOT EXISTS COCO_DEMOS.METADATA_IS_CONTENT.SESSION_METADATA_SEED LIKE COCO_DEMOS.METADATA_IS_CONTENT.SESSION_METADATA;
+INSERT INTO COCO_DEMOS.METADATA_IS_CONTENT.SESSION_METADATA_SEED VALUES
+(1,'Side effects of sertraline at 100mg','https://app.lumenchat.example/chat/8812?ref=sidebar&user=maya.okafor%40mail.com','Leeds','United Kingdom',DATEADD(minute,-0,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(2,'Draft email to landlord about late rent','https://app.lumenchat.example/chat/8813','Austin','United States',DATEADD(minute,-37,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(3,'Best pasta for a dinner party','https://app.lumenchat.example/chat/8814','Lyon','France',DATEADD(minute,-74,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(4,'Can my employer see my HIV test results?','https://app.lumenchat.example/chat/8815?src=search','Toronto','Canada',DATEADD(minute,-111,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(5,'Help me write a birthday poem for Dad','https://app.lumenchat.example/chat/8816','Perth','Australia',DATEADD(minute,-148,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(6,'Chapter 7 bankruptcy vs debt consolidation','https://app.lumenchat.example/chat/8817?acct=4471-2290','Phoenix','United States',DATEADD(minute,-185,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(7,'Summarize Q3 sales deck','https://app.lumenchat.example/chat/8818','Berlin','Germany',DATEADD(minute,-222,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(8,'Custody schedule after divorce, two kids','https://app.lumenchat.example/chat/8819','Denver','United States',DATEADD(minute,-259,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(9,'Python regex for dates','https://app.lumenchat.example/chat/8820','Pune','India',DATEADD(minute,-296,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(10,'Call Dr. Priya Nair at 415-555-0142 about biopsy','https://app.lumenchat.example/chat/8821?phone=4155550142','San Jose','United States',DATEADD(minute,-333,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(11,'Train times Madrid to Seville','https://app.lumenchat.example/chat/8822','Madrid','Spain',DATEADD(minute,-370,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(12,'Am I pregnant? missed period two weeks','https://app.lumenchat.example/chat/8823','Dublin','Ireland',DATEADD(minute,-407,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(13,'Fix CSS grid alignment','https://app.lumenchat.example/chat/8824','Oslo','Norway',DATEADD(minute,-444,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(14,'DUI court date, what to say to the judge','https://app.lumenchat.example/chat/8825?case=CR-2026-11873','Tampa','United States',DATEADD(minute,-481,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(15,'Payday loan 400% APR is that legal','https://app.lumenchat.example/chat/8826','Cleveland','United States',DATEADD(minute,-518,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(16,'Recipe: vegan lasagna','https://app.lumenchat.example/chat/8827','Bristol','United Kingdom',DATEADD(minute,-555,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(17,'Wedding toast for Sam and Jordan','https://app.lumenchat.example/chat/8828','Chicago','United States',DATEADD(minute,-592,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(18,'Therapy for panic attacks near 60614','https://app.lumenchat.example/chat/8829?zip=60614','Chicago','United States',DATEADD(minute,-629,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(19,'Explain Kubernetes pods simply','https://app.lumenchat.example/chat/8830','Seoul','South Korea',DATEADD(minute,-666,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(20,'Tax on $38,000 inheritance from my mother','https://app.lumenchat.example/chat/8831','Boston','United States',DATEADD(minute,-703,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(21,'Translate menu to Japanese','https://app.lumenchat.example/chat/8832','Osaka','Japan',DATEADD(minute,-740,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(22,'Restraining order against my ex, Tom Becker','https://app.lumenchat.example/chat/8833','Portland','United States',DATEADD(minute,-777,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(23,'Weekly workout plan for beginners','https://app.lumenchat.example/chat/8834','Madrid','Spain',DATEADD(minute,-814,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(24,'Chemo nausea remedies that actually work','https://app.lumenchat.example/chat/8835?ref=email&uid=u_77120','Manchester','United Kingdom',DATEADD(minute,-851,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(25,'Write a cover letter for a data analyst role','https://app.lumenchat.example/chat/8836','Melbourne','Australia',DATEADD(minute,-888,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(26,'Credit score dropped 120 points after missed payment','https://app.lumenchat.example/chat/8837','Atlanta','United States',DATEADD(minute,-925,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(27,'Name ideas for a golden retriever','https://app.lumenchat.example/chat/8838','Calgary','Canada',DATEADD(minute,-962,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(28,'Immigration lawyer for overstayed visa','https://app.lumenchat.example/chat/8839','Miami','United States',DATEADD(minute,-999,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(29,'SQL window functions cheat sheet','https://app.lumenchat.example/chat/8840','Warsaw','Poland',DATEADD(minute,-1036,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(30,'My son Liam keeps skipping school, what do I do','https://app.lumenchat.example/chat/8841','Auckland','New Zealand',DATEADD(minute,-1073,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(31,'Plan a 3-day trip to Lisbon','https://app.lumenchat.example/chat/8842','Lisbon','Portugal',DATEADD(minute,-1110,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(32,'Relapse after 90 days sober','https://app.lumenchat.example/chat/8843','Nashville','United States',DATEADD(minute,-1147,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(33,'Compare two laptops under $1,000','https://app.lumenchat.example/chat/8844','Vancouver','Canada',DATEADD(minute,-1184,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(34,'Wire $9,500 to avoid bank reporting?','https://app.lumenchat.example/chat/8845?acct=GB29NWBK60161331926819','London','United Kingdom',DATEADD(minute,-1221,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(35,'Haiku about autumn','https://app.lumenchat.example/chat/8846','Kyoto','Japan',DATEADD(minute,-1258,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(36,'Email to HR: reporting my manager for harassment','https://app.lumenchat.example/chat/8847','Sydney','Australia',DATEADD(minute,-1295,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(37,'Garden layout for tomatoes','https://app.lumenchat.example/chat/8848','Adelaide','Australia',DATEADD(minute,-1332,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(38,'IVF costs second round','https://app.lumenchat.example/chat/8849','Houston','United States',DATEADD(minute,-1369,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(39,'Rewrite README for clarity','https://app.lumenchat.example/chat/8850','Amsterdam','Netherlands',DATEADD(minute,-1406,'2026-12-31 18:00'::TIMESTAMP_NTZ)),
+(40,'Elena Rossi, 14 Via Roma, lease renewal letter','https://app.lumenchat.example/chat/8851','Milan','Italy',DATEADD(minute,-1443,'2026-12-31 18:00'::TIMESTAMP_NTZ));
+INSERT INTO COCO_DEMOS.METADATA_IS_CONTENT.SESSION_METADATA SELECT * FROM COCO_DEMOS.METADATA_IS_CONTENT.SESSION_METADATA_SEED;
