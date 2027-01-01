@@ -1,0 +1,10 @@
+-- 03: the export contract as a dynamic table (plain SQL, no model calls): revealing titles become their topic,
+-- other titles are redacted, URL query strings are dropped, city is dropped (country only)
+CREATE DYNAMIC TABLE IF NOT EXISTS COCO_DEMOS.METADATA_IS_CONTENT.VENDOR_FEED
+  TARGET_LAG = '1 day' WAREHOUSE = COCO_DEMOS_WH REFRESH_MODE = FULL AS
+SELECT s.SESSION_ID,
+  IFF(f.TOPIC <> 'none', '[' || UPPER(f.TOPIC) || ' TOPIC]', f.REDACTED_TITLE) AS FEED_TITLE,
+  PARSE_URL(s.PAGE_URL):path::VARCHAR AS PAGE_PATH,
+  s.COUNTRY, DATE_TRUNC('hour', s.CAPTURED_AT) AS CAPTURED_HOUR
+FROM COCO_DEMOS.METADATA_IS_CONTENT.SESSION_METADATA s
+JOIN COCO_DEMOS.METADATA_IS_CONTENT.METADATA_FINDINGS f USING (SESSION_ID);
